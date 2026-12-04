@@ -158,7 +158,7 @@
       flex-wrap: wrap;
     }
 
-    button {
+    button, .ticket-btn {
       background: #1E8449;
       color: #ffffff;
       border: none;
@@ -167,11 +167,15 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    button:active {
+    button:active, .ticket-btn:active {
       transform: scale(0.96);
     }
 
@@ -308,7 +312,7 @@
       .love-label { font-size: 0.72rem; }
       .love-names { font-size: 0.95rem; }
       .controls { margin-top: 10px; gap: 8px; }
-      button { padding: 7px 14px; font-size: 0.8rem; }
+      button, .ticket-btn { padding: 7px 14px; font-size: 0.8rem; }
     }
     .elf-name {
       font-size: 0.7rem;
@@ -449,7 +453,7 @@
     </div>
 
     <div class="controls">
-      <button id="toggle-btn" type="button">Pause Sparkle</button>
+      <a class="ticket-btn" href="https://taylorslakesps.freshdesk.com/support/tickets/new" target="_blank" rel="noopener">Log a Ticket 🎫</a>
       <button id="music-btn" type="button" class="paused">Play Music 🎵</button>
     </div>
   </div>
@@ -543,22 +547,13 @@
       }
     }
 
-    // Sparkle loop
-    let isSparkling = true;
+    // Sparkle loop (always on)
     function sparkle() {
-      if (!isSparkling) return;
       for (const bulb of bulbs) {
         bulb.className = "bulb " + colors[Math.floor(Math.random() * 3)];
       }
     }
-    let timer = setInterval(sparkle, 650);
-
-    const toggleBtn = document.getElementById("toggle-btn");
-    toggleBtn.addEventListener("click", () => {
-      isSparkling = !isSparkling;
-      toggleBtn.textContent = isSparkling ? "Pause Sparkle" : "Sparkle!";
-      toggleBtn.classList.toggle("paused", !isSparkling);
-    });
+    setInterval(sparkle, 650);
 
     // Gentle falling snow background
     const canvas = document.getElementById("snow-canvas");
