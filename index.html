@@ -202,6 +202,16 @@
       width: 68px;
       height: 82px;
       filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+      transform-origin: bottom center;
+      animation: elfDance 0.7s ease-in-out infinite alternate;
+    }
+    .elf-wrap:last-child .elf-svg {
+      animation-delay: -0.35s;
+    }
+    @keyframes elfDance {
+      0%   { transform: translateY(0) rotate(-6deg) scaleY(1); }
+      50%  { transform: translateY(-6px) rotate(0deg) scaleY(1.04); }
+      100% { transform: translateY(0) rotate(6deg) scaleY(0.98); }
     }
     .elf-name {
       font-size: 0.7rem;
