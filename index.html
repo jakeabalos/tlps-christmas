@@ -178,6 +178,55 @@
     button.paused {
       background: #C0392B;
     }
+
+    .elves-banner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 10px 14px 8px;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 14px;
+    }
+    .elf-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .elf-svg {
+      width: 68px;
+      height: 82px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+    }
+    .elf-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 0.5px;
+    }
+    .love-signoff {
+      text-align: center;
+      align-self: center;
+      padding: 0 4px;
+    }
+    .love-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-style: italic;
+    }
+    .love-names {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #FFD700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -190,6 +239,97 @@
     </div>
 
     <div id="tree-grid" class="grid" aria-label="Sparkling Christmas Tree"></div>
+
+    <div class="elves-banner" aria-label="Love, JP and Jake">
+      <!-- Elf 1: JP -->
+      <div class="elf-wrap">
+        <svg class="elf-svg" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elf JP">
+          <!-- Pointy Elf Ears -->
+          <polygon points="15,43 6,38 16,49" fill="#F1C29B"/>
+          <polygon points="65,43 74,38 64,49" fill="#F1C29B"/>
+          <!-- Elf Hat -->
+          <path d="M21,34 C24,14 48,10 60,6 C55,18 57,26 59,34 Z" fill="#1E8449"/>
+          <circle cx="61" cy="7" r="4" fill="#FFD700"/>
+          <rect x="19" y="30" width="42" height="7" rx="3.5" fill="#C0392B"/>
+          <!-- Head -->
+          <ellipse cx="40" cy="46" rx="18" ry="17" fill="#F5CBA7"/>
+          <!-- Straight/Swept Dark Hair -->
+          <path d="M22,42 C22,33 31,32 40,33 C49,32 58,33 58,42 C54,37 46,38 40,39 C33,38 26,37 22,42 Z" fill="#1A1A1F"/>
+          <!-- Eyes & Brows -->
+          <path d="M29,42 Q33,40 36,42" stroke="#1A1A1F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M44,42 Q47,40 51,42" stroke="#1A1A1F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="33" cy="46" r="2.2" fill="#1A1A1F"/>
+          <circle cx="47" cy="46" r="2.2" fill="#1A1A1F"/>
+          <!-- Rosy Cheeks & Smile -->
+          <circle cx="28" cy="51" r="2.6" fill="#F1948A" opacity="0.65"/>
+          <circle cx="52" cy="51" r="2.6" fill="#F1948A" opacity="0.65"/>
+          <path d="M35,53 Q40,57 45,53" stroke="#8E443D" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Elf Tunic & Collar -->
+          <path d="M22,63 L58,63 L64,90 L16,90 Z" fill="#1E8449"/>
+          <polygon points="24,63 32,71 40,64 48,71 56,63" fill="#C0392B"/>
+          <rect x="20" y="75" width="40" height="4.5" fill="#1B1B1B"/>
+          <rect x="36" y="74" width="8" height="6.5" rx="1" fill="#FFD700"/>
+          <!-- Waving Hand -->
+          <circle cx="15" cy="72" r="4.5" fill="#F5CBA7"/>
+          <circle cx="65" cy="76" r="4.5" fill="#F5CBA7"/>
+        </svg>
+        <span class="elf-name">JP</span>
+      </div>
+
+      <div class="love-signoff">
+        <div class="love-label">Warm wishes &amp; love,</div>
+        <div class="love-names">JP &amp; Jake ♥</div>
+      </div>
+
+      <!-- Elf 2: Jake (Korean permed hair + glasses) -->
+      <div class="elf-wrap">
+        <svg class="elf-svg" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elf Jake with glasses and permed hair">
+          <!-- Pointy Elf Ears -->
+          <polygon points="15,43 6,38 16,49" fill="#F1C29B"/>
+          <polygon points="65,43 74,38 64,49" fill="#F1C29B"/>
+          <!-- Fluffy Korean Permed Hair (sides & curls under hat) -->
+          <circle cx="22" cy="39" r="6" fill="#1A1A1F"/>
+          <circle cx="58" cy="39" r="6" fill="#1A1A1F"/>
+          <circle cx="20" cy="45" r="4.5" fill="#1A1A1F"/>
+          <circle cx="60" cy="45" r="4.5" fill="#1A1A1F"/>
+          <!-- Elf Hat -->
+          <path d="M21,32 C25,13 48,9 60,6 C55,17 57,24 59,32 Z" fill="#C0392B"/>
+          <circle cx="61" cy="7" r="4" fill="#FFD700"/>
+          <rect x="19" y="28" width="42" height="7" rx="3.5" fill="#1E8449"/>
+          <!-- Head -->
+          <ellipse cx="40" cy="46" rx="18" ry="17" fill="#F5CBA7"/>
+          <!-- Curly Korean Permed Bangs -->
+          <circle cx="27" cy="36" r="5" fill="#1A1A1F"/>
+          <circle cx="33" cy="35" r="5.2" fill="#1A1A1F"/>
+          <circle cx="40" cy="35" r="5.5" fill="#1A1A1F"/>
+          <circle cx="47" cy="35" r="5.2" fill="#1A1A1F"/>
+          <circle cx="53" cy="36" r="5" fill="#1A1A1F"/>
+          <path d="M25,38 Q30,42 34,39 Q39,43 44,39 Q49,42 54,38" stroke="#1A1A1F" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <circle cx="32.5" cy="46" r="2" fill="#1A1A1F"/>
+          <circle cx="47.5" cy="46" r="2" fill="#1A1A1F"/>
+          <!-- Glasses -->
+          <rect x="25.5" y="41.5" width="12.5" height="9.5" rx="3" fill="rgba(255,255,255,0.12)" stroke="#222228" stroke-width="2"/>
+          <rect x="42" y="41.5" width="12.5" height="9.5" rx="3" fill="rgba(255,255,255,0.12)" stroke="#222228" stroke-width="2"/>
+          <line x1="38" y1="45.5" x2="42" y2="45.5" stroke="#222228" stroke-width="2"/>
+          <line x1="22" y1="45" x2="25.5" y2="45" stroke="#222228" stroke-width="1.8"/>
+          <line x1="54.5" y1="45" x2="58" y2="45" stroke="#222228" stroke-width="1.8"/>
+          <!-- Rosy Cheeks & Smile -->
+          <circle cx="28" cy="53" r="2.4" fill="#F1948A" opacity="0.6"/>
+          <circle cx="52" cy="53" r="2.4" fill="#F1948A" opacity="0.6"/>
+          <path d="M35,54 Q40,58 45,54" stroke="#8E443D" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Elf Tunic & Collar -->
+          <path d="M22,63 L58,63 L64,90 L16,90 Z" fill="#C0392B"/>
+          <polygon points="24,63 32,71 40,64 48,71 56,63" fill="#1E8449"/>
+          <rect x="20" y="75" width="40" height="4.5" fill="#1B1B1B"/>
+          <rect x="36" y="74" width="8" height="6.5" rx="1" fill="#FFD700"/>
+          <!-- Hands -->
+          <circle cx="15" cy="76" r="4.5" fill="#F5CBA7"/>
+          <circle cx="65" cy="72" r="4.5" fill="#F5CBA7"/>
+        </svg>
+        <span class="elf-name">Jake</span>
+      </div>
+    </div>
 
     <div class="controls">
       <button id="toggle-btn" type="button">Pause Sparkle</button>
