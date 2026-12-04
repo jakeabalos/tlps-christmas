@@ -266,6 +266,22 @@
       right: 48px;
       border-top-color: #FFD700;
     }
+    .ring-phone.jp-side {
+      left: auto;
+      right: -24px;
+    }
+    .thought-bubble.jp-phone {
+      left: 14px;
+      right: auto;
+      bottom: calc(100% + 4px);
+      background: #FFD700;
+      color: #0F1E36;
+    }
+    .thought-bubble.jp-phone::after {
+      left: 48px;
+      right: auto;
+      border-top-color: #FFD700;
+    }
     .elf-svg {
       width: 68px;
       height: 82px;
@@ -335,6 +351,10 @@
       <!-- Elf 1: JP -->
       <div class="elf-wrap">
         <div class="thought-bubble left" id="jp-bubble">Keep smiling &amp; wave!</div>
+        <div class="thought-bubble jp-phone" id="jp-phone-bubble">Can IT fix the microwave?</div>
+        <svg class="ring-phone jp-side" id="jp-ring-phone" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.1.36 2.3.56 3.6.56a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.56 3.6a1 1 0 01-.25 1l-2.2 2.2z" fill="#FFD700"/>
+        </svg>
         <svg class="elf-svg" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elf JP">
           <!-- Pointy Elf Ears -->
           <polygon points="15,43 6,38 16,49" fill="#F1C29B"/>
@@ -669,10 +689,14 @@
     const jpBubble = document.getElementById("jp-bubble");
     const phoneBubble = document.getElementById("phone-bubble");
     const ringPhone = document.getElementById("ring-phone");
+    const jpPhoneBubble = document.getElementById("jp-phone-bubble");
+    const jpRingPhone = document.getElementById("jp-ring-phone");
 
     const CONVOS = [
       { type: "duo", jake: "Oh boy, NAPLAN is coming up :(", jp: "Keep smiling & wave!" },
       { type: "phone", caller: "Hi, is this JP or Dan?", jake: "Hiii, it's Jake today!" },
+      { type: "duo", jake: "Someone unplugged the smartboard...", jp: "To charge their phone?!" },
+      { type: "jp_phone", caller: "Hey, can IT fix the staffroom microwave?", jp: "Only if it has an IP address!" },
       { type: "duo", jake: "Did they try turning it off & on?", jp: "Always ask that first!" },
       { type: "duo", jake: "The staffroom printer is jammed...", jp: "Don't make eye contact with it." },
       { type: "duo", jake: "Someone forgot their password.", jp: "Ask if Caps Lock is on!" },
@@ -698,6 +722,24 @@
             jakeBubble.classList.add("show");
             setTimeout(() => {
               jakeBubble.classList.remove("show");
+            }, 3400);
+          }, 450);
+        }, 3500);
+        return;
+      }
+
+      if (item.type === "jp_phone") {
+        jpPhoneBubble.textContent = item.caller;
+        jpBubble.textContent = item.jp;
+        jpRingPhone.classList.add("ringing");
+        jpPhoneBubble.classList.add("show");
+        setTimeout(() => {
+          jpPhoneBubble.classList.remove("show");
+          setTimeout(() => {
+            jpRingPhone.classList.remove("ringing");
+            jpBubble.classList.add("show");
+            setTimeout(() => {
+              jpBubble.classList.remove("show");
             }, 3400);
           }, 450);
         }, 3500);
