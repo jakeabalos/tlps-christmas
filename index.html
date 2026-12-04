@@ -234,6 +234,38 @@
     .thought-bubble.left::after { left: 24px; }
     .thought-bubble.right { right: -6px; }
     .thought-bubble.right::after { right: 24px; }
+
+    .ring-phone {
+      position: absolute;
+      left: -24px;
+      top: 16px;
+      width: 22px;
+      height: 22px;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .ring-phone.ringing {
+      opacity: 1;
+      transform: scale(1);
+      animation: phoneRing 0.32s ease-in-out infinite;
+    }
+    @keyframes phoneRing {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-16deg); }
+      75% { transform: rotate(16deg); }
+    }
+    .thought-bubble.phone {
+      right: 14px;
+      bottom: calc(100% + 4px);
+      background: #FFD700;
+      color: #0F1E36;
+    }
+    .thought-bubble.phone::after {
+      right: 48px;
+      border-top-color: #FFD700;
+    }
     .elf-svg {
       width: 68px;
       height: 82px;
@@ -344,6 +376,10 @@
       <!-- Elf 2: Jake (Korean permed hair + glasses) -->
       <div class="elf-wrap">
         <div class="thought-bubble right" id="jake-bubble">Oh boy, NAPLAN is coming up :(</div>
+        <div class="thought-bubble phone" id="phone-bubble">Hi, is this JP or Dan?</div>
+        <svg class="ring-phone" id="ring-phone" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.1.36 2.3.56 3.6.56a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.56 3.6a1 1 0 01-.25 1l-2.2 2.2z" fill="#FFD700"/>
+        </svg>
         <svg class="elf-svg" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elf Jake with glasses and permed hair">
           <!-- Pointy Elf Ears -->
           <polygon points="15,43 6,38 16,49" fill="#F1C29B"/>
@@ -631,23 +667,45 @@
     // Temporary popping IT conversation bubbles
     const jakeBubble = document.getElementById("jake-bubble");
     const jpBubble = document.getElementById("jp-bubble");
+    const phoneBubble = document.getElementById("phone-bubble");
+    const ringPhone = document.getElementById("ring-phone");
 
     const CONVOS = [
-      ["Oh boy, NAPLAN is coming up :(", "Keep smiling & wave!"],
-      ["Did they try turning it off & on?", "Always ask that first!"],
-      ["The staffroom printer is jammed...", "Don't make eye contact with it."],
-      ["Someone forgot their password.", "Ask if Caps Lock is on!"],
-      ["Wi-Fi is 'slow' in Room 4!", "Have we tried waving at the AP?"],
-      ["They said 'I didn't click anything!'", "Narrator: they clicked everything."],
-      ["iPad trolley devices won't charge...", "Did they plug in the trolley?"]
+      { type: "duo", jake: "Oh boy, NAPLAN is coming up :(", jp: "Keep smiling & wave!" },
+      { type: "phone", caller: "Hi, is this JP or Dan?", jake: "Hiii, it's Jake today!" },
+      { type: "duo", jake: "Did they try turning it off & on?", jp: "Always ask that first!" },
+      { type: "duo", jake: "The staffroom printer is jammed...", jp: "Don't make eye contact with it." },
+      { type: "duo", jake: "Someone forgot their password.", jp: "Ask if Caps Lock is on!" },
+      { type: "duo", jake: "Wi-Fi is 'slow' in Room 4!", jp: "Have we tried waving at the AP?" },
+      { type: "duo", jake: "They said 'I didn't click anything!'", jp: "Narrator: they clicked everything." },
+      { type: "duo", jake: "iPad trolley devices won't charge...", jp: "Did they plug in the trolley?" }
     ];
     let convoIdx = 0;
 
     function runBubbleCycle() {
-      const [jakeLine, jpLine] = CONVOS[convoIdx];
+      const item = CONVOS[convoIdx];
       convoIdx = (convoIdx + 1) % CONVOS.length;
-      jakeBubble.textContent = jakeLine;
-      jpBubble.textContent = jpLine;
+
+      if (item.type === "phone") {
+        phoneBubble.textContent = item.caller;
+        jakeBubble.textContent = item.jake;
+        ringPhone.classList.add("ringing");
+        phoneBubble.classList.add("show");
+        setTimeout(() => {
+          phoneBubble.classList.remove("show");
+          setTimeout(() => {
+            ringPhone.classList.remove("ringing");
+            jakeBubble.classList.add("show");
+            setTimeout(() => {
+              jakeBubble.classList.remove("show");
+            }, 3400);
+          }, 450);
+        }, 3500);
+        return;
+      }
+
+      jakeBubble.textContent = item.jake;
+      jpBubble.textContent = item.jp;
 
       jakeBubble.classList.add("show");
       setTimeout(() => {
