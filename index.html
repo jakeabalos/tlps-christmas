@@ -598,24 +598,26 @@
     resize();
     drawSnow();
 
-    // Music-box "Jingle Bells" via Web Audio API (no external audio files needed)
+    // Bouncy "Banana Remix" Jingle Bells via Web Audio API (no external files)
     const NOTES = {
-      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
-      A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25
+      C4: 261.63, G4: 392.00,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, C6: 1046.50
     };
+    // [note, beats, style] — 'boing' adds a goofy Minion-style pitch slide!
     const MELODY = [
-      ["E4",1],["E4",1],["E4",2],
-      ["E4",1],["E4",1],["E4",2],
-      ["E4",1],["G4",1],["C4",1.5],["D4",0.5],["E4",4],
-      ["F4",1],["F4",1],["F4",1.5],["F4",0.5],
-      ["F4",1],["E4",1],["E4",1],["E4",0.5],["E4",0.5],
-      ["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
-      ["E4",1],["E4",1],["E4",2],
-      ["E4",1],["E4",1],["E4",2],
-      ["E4",1],["G4",1],["C4",1.5],["D4",0.5],["E4",4],
-      ["F4",1],["F4",1],["F4",1.5],["F4",0.5],
-      ["F4",1],["E4",1],["E4",1],["E4",0.5],["E4",0.5],
-      ["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]
+      ["E5",0.8,"stac"],["E5",0.8,"stac"],["E5",1.6,"boing"],
+      ["E5",0.8,"stac"],["E5",0.8,"stac"],["E5",1.6,"boing"],
+      ["E5",0.8,"stac"],["G5",0.8,"stac"],["C5",1.2,"stac"],["D5",0.4,"stac"],["E5",2.4,"boing"],
+      ["F5",0.8,"stac"],["F5",0.8,"stac"],["F5",1.2,"stac"],["F5",0.4,"stac"],
+      ["F5",0.8,"stac"],["E5",0.8,"stac"],["E5",0.8,"stac"],["E5",0.4,"stac"],["E5",0.4,"stac"],
+      ["E5",0.8,"stac"],["D5",0.8,"stac"],["D5",0.8,"stac"],["E5",0.8,"stac"],["D5",1.4,"boing"],["G5",1.4,"boing"],
+      // "Ba-na-na!" cheeky tag
+      ["C5",0.5,"banana"],["E5",0.5,"banana"],["G5",0.5,"banana"],["C6",1.3,"boing"],
+      ["E5",0.8,"stac"],["E5",0.8,"stac"],["E5",1.6,"boing"],
+      ["E5",0.8,"stac"],["G5",0.8,"stac"],["C5",1.2,"stac"],["D5",0.4,"stac"],["E5",2.4,"boing"],
+      ["F5",0.8,"stac"],["F5",0.8,"stac"],["F5",1.2,"stac"],["F5",0.4,"stac"],
+      ["F5",0.8,"stac"],["E5",0.8,"stac"],["E5",0.8,"stac"],["E5",0.4,"stac"],["E5",0.4,"stac"],
+      ["G5",0.8,"stac"],["G5",0.8,"stac"],["F5",0.8,"stac"],["D5",0.8,"stac"],["C5",2.4,"boing"]
     ];
 
     let audioCtx = null;
@@ -625,28 +627,34 @@
     let noteTimer = null;
     const musicBtn = document.getElementById("music-btn");
 
-    function playBell(freq, durSec) {
+    function playFunnyNote(freq, durSec, style) {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = "triangle";
+      osc.type = style === "banana" ? "sawtooth" : "square";
       osc.frequency.setValueAtTime(freq, now);
+      if (style === "boing") {
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.94, now + Math.min(0.26, durSec * 0.8));
+      } else if (style === "banana") {
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.08);
+      }
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.25, durSec * 0.95));
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(0.14, durSec * 0.85));
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + Math.max(0.3, durSec));
+      osc.stop(now + Math.max(0.16, durSec * 0.9));
     }
 
     function stepMelody() {
       if (!musicPlaying) return;
-      const [note, beats] = MELODY[noteIdx];
-      const beatMs = 280;
+      const [note, beats, style] = MELODY[noteIdx];
+      const beatMs = 230;
       const durMs = beats * beatMs;
-      if (NOTES[note]) playBell(NOTES[note], durMs / 1000);
+      if (NOTES[note]) playFunnyNote(NOTES[note], durMs / 1000, style);
       noteIdx = (noteIdx + 1) % MELODY.length;
       noteTimer = setTimeout(stepMelody, durMs);
     }
