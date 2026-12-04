@@ -193,11 +193,47 @@
       border-radius: 14px;
     }
     .elf-wrap {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
     }
+    .thought-bubble {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      background: #ffffff;
+      color: #0F1E36;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 6px 9px;
+      border-radius: 10px;
+      width: max-content;
+      max-width: 145px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(6px) scale(0.92);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .thought-bubble.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .thought-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      border: 6px solid transparent;
+      border-top-color: #ffffff;
+    }
+    .thought-bubble.left { left: -6px; }
+    .thought-bubble.left::after { left: 24px; }
+    .thought-bubble.right { right: -6px; }
+    .thought-bubble.right::after { right: 24px; }
     .elf-svg {
       width: 68px;
       height: 82px;
@@ -266,6 +302,7 @@
     <div class="elves-banner" aria-label="Love, JP and Jake">
       <!-- Elf 1: JP -->
       <div class="elf-wrap">
+        <div class="thought-bubble left" id="jp-bubble">Keep smiling &amp; wave!</div>
         <svg class="elf-svg" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elf JP">
           <!-- Pointy Elf Ears -->
           <polygon points="15,43 6,38 16,49" fill="#F1C29B"/>
@@ -306,6 +343,7 @@
 
       <!-- Elf 2: Jake (Korean permed hair + glasses) -->
       <div class="elf-wrap">
+        <div class="thought-bubble right" id="jake-bubble">Oh boy, NAPLAN is coming up :(</div>
         <svg class="elf-svg" viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Elf Jake with glasses and permed hair">
           <!-- Pointy Elf Ears -->
           <polygon points="15,43 6,38 16,49" fill="#F1C29B"/>
@@ -589,6 +627,27 @@
     document.addEventListener("pointerdown", () => {
       if (!musicPlaying && !userMuted) startMusic();
     }, { once: true });
+
+    // Temporary popping thought bubbles
+    const jakeBubble = document.getElementById("jake-bubble");
+    const jpBubble = document.getElementById("jp-bubble");
+
+    function runBubbleCycle() {
+      jakeBubble.classList.add("show");
+      setTimeout(() => {
+        jakeBubble.classList.remove("show");
+        setTimeout(() => {
+          jpBubble.classList.add("show");
+          setTimeout(() => {
+            jpBubble.classList.remove("show");
+          }, 3400);
+        }, 500);
+      }, 3600);
+    }
+    setTimeout(() => {
+      runBubbleCycle();
+      setInterval(runBubbleCycle, 15000);
+    }, 1800);
   </script>
 </body>
 </html>
