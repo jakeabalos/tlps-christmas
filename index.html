@@ -628,11 +628,27 @@
       if (!musicPlaying && !userMuted) startMusic();
     }, { once: true });
 
-    // Temporary popping thought bubbles
+    // Temporary popping IT conversation bubbles
     const jakeBubble = document.getElementById("jake-bubble");
     const jpBubble = document.getElementById("jp-bubble");
 
+    const CONVOS = [
+      ["Oh boy, NAPLAN is coming up :(", "Keep smiling & wave!"],
+      ["Did they try turning it off & on?", "Always ask that first!"],
+      ["The staffroom printer is jammed...", "Don't make eye contact with it."],
+      ["Someone forgot their password.", "Ask if Caps Lock is on!"],
+      ["Wi-Fi is 'slow' in Room 4!", "Have we tried waving at the AP?"],
+      ["They said 'I didn't click anything!'", "Narrator: they clicked everything."],
+      ["iPad cart is at 2% battery...", "Did anyone plug the cart in?"]
+    ];
+    let convoIdx = 0;
+
     function runBubbleCycle() {
+      const [jakeLine, jpLine] = CONVOS[convoIdx];
+      convoIdx = (convoIdx + 1) % CONVOS.length;
+      jakeBubble.textContent = jakeLine;
+      jpBubble.textContent = jpLine;
+
       jakeBubble.classList.add("show");
       setTimeout(() => {
         jakeBubble.classList.remove("show");
@@ -641,13 +657,13 @@
           setTimeout(() => {
             jpBubble.classList.remove("show");
           }, 3400);
-        }, 500);
+        }, 450);
       }, 3600);
     }
     setTimeout(() => {
       runBubbleCycle();
-      setInterval(runBubbleCycle, 15000);
-    }, 1800);
+      setInterval(runBubbleCycle, 10500);
+    }, 1500);
   </script>
 </body>
 </html>
